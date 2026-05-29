@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER • Binaural Resonance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap');
+    
+    :root {
+      --void: #050507;
+      --charcoal: #111113;
+      --indigo: #6366F1;
+      --violet: #A855F7;
+      --cyan: #67E8F9;
+    }
+    
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-feature-settings: "ss02", "ss03";
+    }
+    
+    .section-header {
+      font-size: 2.1rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      position: relative;
+      color: #A1A1AA;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    
+    .nav-link:hover {
+      color: #E4E4E7;
+    }
+
+    .glass {
+      background: rgba(17, 17, 19, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cosmic-card {
+      background: #111113;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1), 
+                  border-color 400ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .cosmic-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.12);
+    }
+
+    .journey-card {
+      background: #111113;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1), 
+                  border-color 300ms cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+    }
+    
+    .journey-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.1);
+    }
+
+    .premium-shadow {
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    }
+
+    .nav-scrolled {
+      background: rgba(5, 5, 7, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .custom-range {
+      -webkit-appearance: none;
+      height: 2px;
+      background: #27272A;
+      border-radius: 999px;
+      outline: none;
+    }
+    
+    .custom-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
+      background: #E4E4E7;
+      border-radius: 9999px;
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.12);
+      cursor: pointer;
+      border: 1px solid #18181B;
+    }
+    
+    .custom-range::-moz-range-thumb {
+      height: 14px;
+      width: 14px;
+      background: #E4E4E7;
+      border-radius: 9999px;
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.12);
+      cursor: pointer;
+      border: 1px solid #18181B;
+    }
+
+    .fader {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      accent-color: #67E8F9;
+    }
+
+    .waveform-container {
+      background: #0A0A0C;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .audio-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #71717A;
+    }
+
+    .elegant-modal {
+      box-shadow: 0 25px 60px -15px rgb(0 0 0 / 0.5),
+                  0 0 0 1px rgba(255,255,255,0.06) inset;
+    }
+
+    .frequency-value {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lab-slider {
+      -webkit-appearance: none;
+      height: 3px;
+      background: #27272A;
+      border-radius: 999px;
+    }
+    
+    .lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      background: #E4E4E7;
+      border-radius: 9999px;
+      box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.1);
+      cursor: pointer;
+      border: 1px solid #18181B;
+    }
+
+    .lab-control {
+      transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .preset-btn {
+      transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .preset-btn.active {
+      background-color: rgba(103, 232, 249, 0.08);
+      border-color: rgba(103, 232, 249, 0.25);
+      color: #E4E4E7;
+    }
+  </style>
+</head>
+<body class="bg-[#050507] text-[#E4E4E7] antialiased">
+  <!-- NAV -->
+  <nav id="nav" class="sticky top-0 z-50 border-b border-white/5 bg-[#050507]/95 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="flex h-20 items-center justify-between">
+        <div class="flex items-center gap-x-3">
+          <div class="flex items-center gap-x-[9px]">
+            <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 11C5.5 5.5 8 16 11.5 11C15 6 17.5 16.5 21 11C24 6.5 26 13 26 11" stroke="#67E8F9" stroke-width="1.75" stroke-linecap="round"/>
+              <path d="M2 16C5.5 10.5 8 21 11.5 16C15 11 17.5 21.5 21 16C24 11.5 26 18 26 16" stroke="#A855F7" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+            <span class="text-2xl tracking-[3.5px] text-white font-semibold">AETHER</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-x-10 text-sm">
+          <a href="#states" class="nav-link text-sm px-1 py-1">States</a>
+          <a href="#journeys" class="nav-link text-sm px-1 py-1">Journeys</a>
+          <a href="#expert" class="nav-link text-sm px-1 py-1">Lab</a>
+          <a href="#research" class="nav-link text-sm px-1 py-1">Research</a>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+          <button onclick="openPlayer()"
+                  class="px-7 py-[10px] text-sm font-semibold rounded-3xl bg-white text-[#050507] tracking-[0.015em] hover:bg-[#F5E8C7]">
+            Enter the Soundfield
+          </button>
+
+          <button class="md:hidden flex h-10 w-10 items-center justify-center rounded-2xl hover:bg-white/5"
+                  onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+    <canvas id="hero-canvas" class="absolute inset-0 z-0" width="1920" height="1080"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050507]/60 via-[#050507]/30 to-[#050507] z-10"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#1F1F23_0.6px,transparent_1px)] bg-[length:4px_4px] z-10 opacity-40"></div>
+
+    <div class="relative z-20 max-w-5xl px-6 text-center pt-8">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl border border-white/10 bg-white/[0.015] mb-8">
+        <div class="w-1.5 h-1.5 rounded-full bg-[#67E8F9] animate-pulse"></div>
+        <span class="text-xs font-medium tracking-[1.5px] text-[#A1A1AA]">COMPLETELY FREE • OPEN TO ALL</span>
+      </div>
+
+      <h1 class="text-[4.75rem] md:text-[5.75rem] leading-[0.96] font-semibold tracking-[-3.4px] mb-6">
+        The frequencies<br>that remember<br>who you are.
+      </h1>
+      
+      <p class="max-w-[620px] mx-auto text-2xl tracking-[-0.2px] text-[#B8B8C0] font-light mb-10">
+        Precision-tuned binaural audio for those who seek deeper presence,<br class="hidden md:block"> 
+        expanded awareness, and direct experience of consciousness.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openPlayer()"
+                class="group flex items-center justify-center gap-x-3 bg-white text-[#050507] px-9 py-4 rounded-3xl font-semibold text-[15px] tracking-[0.2px] hover:shadow-2xl hover:shadow-black/40 active:scale-[0.985]">
+          <span>Enter the Soundfield</span>
+          <i class="fa-solid fa-arrow-right-long transition-transform group-active:translate-x-0.5"></i>
+        </button>
+        
+        <button onclick="document.getElementById('journeys').scrollIntoView({ behavior: 'smooth' })"
+                class="group px-8 py-[17px] flex items-center gap-x-3 text-sm font-medium border border-white/25 hover:bg-white/5 rounded-3xl tracking-[0.2px]">
+          <span>Explore Journeys</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATES OF RESONANCE -->
+  <section id="states" class="max-w-7xl mx-auto px-8 pt-20 pb-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+      <div>
+        <div class="uppercase tracking-[2px] text-xs font-medium text-[#6366F1]">THE FOUR FREQUENCIES</div>
+        <h2 class="section-header mt-3 text-white">States of Resonance</h2>
+      </div>
+      <p class="max-w-md mt-4 md:mt-0 text-[#A1A1AA] text-[15px]">
+        Four archetypal brainwave states, each a distinct doorway into consciousness.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="flex items-center gap-x-4 mb-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015]">
+            <svg width="23" height="23" viewBox="0 0 23 23" fill="none">
+              <path d="M3 11.5C6 5.5 9 17 12 11.5C15 6 17.5 17 20.5 11.5" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="3" cy="11.5" r="1.8" fill="#67E8F9"/>
+              <circle cx="20.5" cy="11.5" r="1.8" fill="#67E8F9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-2xl tracking-tight">Alpha</div>
+            <div class="text-xs text-[#67E8F9] tracking-widest">8–12 Hz</div>
+          </div>
+        </div>
+        <div class="text-[15px] leading-snug text-[#C9C9D1]">
+          Calm clarity. The mind gathers into crystalline focus. A steady, effortless presence.
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/5 text-xs text-[#71717A]">Ideal for meditation, creative work, and grounded attention.</div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="flex items-center gap-x-4 mb-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015]">
+            <svg width="23" height="23" viewBox="0 0 23 23" fill="none">
+              <path d="M4 14.5C7.5 7 10.5 19 14 9.5C17 19.5 19.5 6 22 13" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="4" cy="14.5" r="1.8" fill="#6366F1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-2xl tracking-tight">Theta</div>
+            <div class="text-xs text-[#6366F1] tracking-widest">4–8 Hz</div>
+          </div>
+        </div>
+        <div class="text-[15px] leading-snug text-[#C9C9D1]">
+          Deep presence and insight. The fertile space between waking and dreaming where new understanding emerges.
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/5 text-xs text-[#71717A]">Widely used for meditation and inner exploration.</div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="flex items-center gap-x-4 mb-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015]">
+            <svg width="23" height="23" viewBox="0 0 23 23" fill="none">
+              <path d="M3 11.5C6.5 17 9.5 5.5 13 11.5C16 17 19 6 21.5 11.5" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="3" cy="11.5" r="1.8" fill="#A855F7"/>
+              <circle cx="21.5" cy="11.5" r="1.8" fill="#A855F7"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-2xl tracking-tight">Delta</div>
+            <div class="text-xs text-[#A855F7] tracking-widest">0.5–4 Hz</div>
+          </div>
+        </div>
+        <div class="text-[15px] leading-snug text-[#C9C9D1]">
+          Restorative stillness. The deepest regenerative state where the nervous system can fully rest.
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/5 text-xs text-[#71717A]">Associated with deep rest and recovery.</div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="flex items-center gap-x-4 mb-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.015]">
+            <svg width="23" height="23" viewBox="0 0 23 23" fill="none">
+              <path d="M3 8C6 15.5 9 3 12.5 11.5C16 19 19 5 22 12" stroke="#F5E8C7" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="3" cy="8" r="1.8" fill="#F5E8C7"/>
+              <circle cx="22" cy="12" r="1.8" fill="#F5E8C7"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-2xl tracking-tight">Gamma</div>
+            <div class="text-xs text-[#F5E8C7] tracking-widest">30–100 Hz</div>
+          </div>
+        </div>
+        <div class="text-[15px] leading-snug text-[#C9C9D1]">
+          Luminous awareness. Heightened perception and the binding of experience into coherent wholes.
+        </div>
+        <div class="mt-8 pt-5 border-t border-white/5 text-xs text-[#71717A]">Studied in contexts of peak states and integration.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE JOURNEYS -->
+  <section id="journeys" class="max-w-7xl mx-auto px-8 pb-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-9">
+      <div>
+        <div class="uppercase tracking-[2px] text-xs font-medium text-[#A855F7]">CURATED FIELDS</div>
+        <h2 class="section-header mt-2 text-white">Signature Journeys</h2>
+      </div>
+      <p class="max-w-sm mt-4 md:mt-1 text-[#A1A1AA] text-[15px]">Each journey is a precisely tuned acoustic field. All are free and available now.</p>
+    </div>
+
+    <div id="journeys-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ADVANCED FREQUENCY LAB -->
+  <section id="expert" class="max-w-7xl mx-auto px-8 pb-24">
+    <div class="max-w-3xl mb-10">
+      <div class="uppercase tracking-[2px] text-xs font-medium text-[#F5E8C7]">INSTRUMENT</div>
+      <h2 class="section-header mt-3 text-white">Advanced Frequency Lab</h2>
+      <p class="mt-4 text-[#A1A1AA]">A precise instrument for creating custom binaural sessions. Dial in exact frequencies with scientific intent.</p>
+    </div>
+
+    <div class="glass rounded-3xl p-8 md:p-10 border border-white/10">
+      <!-- Waveform -->
+      <div class="mb-9">
+        <div class="audio-label mb-2 px-1">LIVE WAVEFORM</div>
+        <div class="waveform-container rounded-2xl p-4">
+          <canvas id="lab-waveform" width="900" height="120" class="w-full rounded-xl"></canvas>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-8">
+        <!-- Frequency Controls -->
+        <div>
+          <div class="audio-label mb-3 px-1">FREQUENCY FIELD</div>
+          
+          <div class="space-y-6">
+            <!-- Base Tone -->
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <div class="text-sm text-[#C9C9D1]">Base Tone</div>
+                <div class="font-mono text-lg font-semibold tracking-tighter" id="lab-base-val">210.0</div>
+              </div>
+              <input type="range" id="lab-base" min="120" max="380" step="0.1" value="210" 
+                     class="lab-slider w-full accent-[#67E8F9]" oninput="updateLabControls()">
+            </div>
+
+            <!-- Beat Frequency -->
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <div class="text-sm text-[#C9C9D1]">Beat Frequency</div>
+                <div class="flex items-baseline gap-x-1">
+                  <div class="font-mono text-lg font-semibold tracking-tighter" id="lab-beat-val">6.0</div>
+                  <div class="text-xs text-[#71717A]">Hz</div>
+                </div>
+              </div>
+              <input type="range" id="lab-beat" min="0.5" max="42" step="0.1" value="6.0" 
+                     class="lab-slider w-full accent-[#A855F7]" oninput="updateLabControls()">
+            </div>
+
+            <!-- Live Left / Right -->
+            <div class="pt-1">
+              <div class="text-xs text-[#71717A] mb-1.5 px-1">RESULTING TONES</div>
+              <div class="flex items-center justify-between bg-black/40 border border-white/10 rounded-2xl px-5 py-3 text-sm">
+                <div>
+                  <span class="text-[#71717A]">Left</span> 
+                  <span class="font-mono font-semibold ml-1" id="lab-left-val">210.0</span>
+                  <span class="text-xs text-[#71717A]"> Hz</span>
+                </div>
+                <div class="text-[#71717A]">•</div>
+                <div>
+                  <span class="text-[#71717A]">Right</span> 
+                  <span class="font-mono font-semibold ml-1" id="lab-right-val">216.0</span>
+                  <span class="text-xs text-[#71717A]"> Hz</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duration + Action -->
+        <div class="flex flex-col">
+          <div>
+            <div class="audio-label mb-3 px-1">SESSION DURATION</div>
+            <div class="flex flex-wrap gap-2" id="lab-duration-buttons">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="mt-auto pt-8">
+            <button onclick="launchLabSession()"
+                    class="w-full py-[17px] bg-white text-[#050507] font-semibold rounded-3xl text-sm tracking-[0.2px] hover:bg-[#F5E8C7] active:scale-[0.985]">
+              Create Custom Session
+            </button>
+            <div class="text-center text-xs text-[#71717A] mt-3">Opens the full Soundfield player with your exact settings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scientific Presets -->
+      <div class="mt-10">
+        <div class="audio-label mb-3 px-1">SCIENTIFIC PRESETS</div>
+        <div class="flex flex-wrap gap-2" id="lab-presets">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="max-w-7xl mx-auto px-8 pb-24">
+    <div class="max-w-2xl mb-10">
+      <div class="uppercase tracking-[2px] text-xs font-medium text-[#6366F1]">EVIDENCE BASE</div>
+      <h2 class="section-header mt-3 text-white">Research Highlights</h2>
+      <p class="mt-4 text-[#A1A1AA]">Binaural beat research has been conducted for decades. Here are four of the most rigorous and frequently cited studies.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="text-xs text-[#67E8F9] tracking-widest mb-2">META-ANALYSIS • 2019</div>
+        <div class="font-semibold text-xl tracking-tight">Garcia-Argibay et al.</div>
+        <div class="text-sm text-[#71717A] mt-1">Psychological Research</div>
+        <div class="mt-4 text-[15px] leading-relaxed text-[#C9C9D1]">
+          Meta-analysis of 22 studies. Found medium effect sizes for reduced anxiety, improved memory, attention, and pain perception. Longer exposure produced stronger results.
+        </div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="text-xs text-[#67E8F9] tracking-widest mb-2">SYSTEMATIC REVIEW • 2023</div>
+        <div class="font-semibold text-xl tracking-tight">Ingendoh et al.</div>
+        <div class="text-sm text-[#71717A] mt-1">Psychological Research • 142 citations</div>
+        <div class="mt-4 text-[15px] leading-relaxed text-[#C9C9D1]">
+          One of the most rigorous systematic reviews on binaural beat stimulation and its effects on brain oscillatory activity to date.
+        </div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="text-xs text-[#67E8F9] tracking-widest mb-2">SYSTEMATIC REVIEW • 2024</div>
+        <div class="font-semibold text-xl tracking-tight">Baseanu et al.</div>
+        <div class="text-sm text-[#71717A] mt-1">Applied Sciences</div>
+        <div class="mt-4 text-[15px] leading-relaxed text-[#C9C9D1]">
+          Systematic review examining binaural beats for anxiety and depression. Concluded that binaural beats produced better outcomes than control conditions.
+        </div>
+      </div>
+
+      <div class="cosmic-card rounded-3xl p-7">
+        <div class="text-xs text-[#67E8F9] tracking-widest mb-2">RANDOMIZED CONTROLLED TRIAL • 2005</div>
+        <div class="font-semibold text-xl tracking-tight">Padmanabhan et al.</div>
+        <div class="text-sm text-[#71717A] mt-1">Anaesthesia</div>
+        <div class="mt-4 text-[15px] leading-relaxed text-[#C9C9D1]">
+          Binaural beats reduced pre-operative anxiety by 26% compared to music or silence in a randomized controlled trial.
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-6 text-xs text-[#71717A]">
+      Research is ongoing. These studies represent some of the strongest available evidence. Individual experience varies.
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 bg-black/60 pt-10 pb-8">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-y-4 text-xs text-[#52525B]">
+        <div>© 2025 AETHER. All rights reserved.</div>
+        
+        <div class="flex gap-x-6">
+          <span onclick="openModal('privacy')" class="hover:text-white cursor-pointer">Privacy</span>
+          <span onclick="openModal('terms')" class="hover:text-white cursor-pointer">Terms</span>
+          <span onclick="openModal('accessibility')" class="hover:text-white cursor-pointer">Accessibility</span>
+          <span onclick="openModal('legal')" class="hover:text-white cursor-pointer">Legal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PLAYER MODAL -->
+  <div id="player-modal" onclick="if (event.target.id === 'player-modal') closePlayer()" 
+       class="hidden fixed inset-0 bg-black/90 backdrop-blur-3xl z-[70] items-center justify-center p-4 md:p-8">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="elegant-modal w-full max-w-[980px] rounded-3xl overflow-hidden border border-white/10 bg-[#0A0A0C]">
+      
+      <div class="px-8 py-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <div id="player-title" class="font-semibold text-2xl tracking-tight">Resonance Field</div>
+          <div id="player-subtitle" class="text-xs text-[#71717A] mt-0.5">Custom • Live binaural audio</div>
+        </div>
+        <button onclick="closePlayer()" class="text-[#71717A] hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-8">
+        <div class="waveform-container rounded-3xl p-3 mb-8">
+          <canvas id="player-waveform" width="900" height="180" class="w-full rounded-2xl"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8">
+          <div class="lg:col-span-7">
+            <div class="audio-label mb-3 px-1">Binaural Field</div>
+            
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-2 px-1">
+                  <div class="text-sm">Carrier Frequency</div>
+                  <div id="player-base-val" class="frequency-value font-semibold text-lg">210.0</div>
+                </div>
+                <input type="range" id="player-base" min="120" max="380" step="0.1" value="210" 
+                       class="custom-range w-full" oninput="updatePlayerFrequencies()">
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2 px-1">
+                  <div class="text-sm">Beat Frequency</div>
+                  <div class="flex items-baseline gap-x-1">
+                    <div id="player-beat-val" class="frequency-value font-semibold text-lg">6.0</div>
+                    <div class="text-xs text-[#71717A]">Hz</div>
+                  </div>
+                </div>
+                <input type="range" id="player-beat" min="0.5" max="42" step="0.1" value="6.0" 
+                       class="custom-range w-full" oninput="updatePlayerFrequencies()">
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="audio-label mb-4 px-1">Ambient Layers</div>
+            
+            <div class="grid grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="text-xs mb-2 text-[#A1A1AA]">Rain</div>
+                <input type="range" id="mixer-rain" min="0" max="100" value="0" 
+                       class="fader h-20 accent-[#67E8F9]" orient="vertical" oninput="updateMixer()">
+                <div class="text-xs mt-1 text-[#71717A]" id="rain-val">0</div>
+              </div>
+              <div class="text-center">
+                <div class="text-xs mb-2 text-[#A1A1AA]">Ocean</div>
+                <input type="range" id="mixer-ocean" min="0" max="100" value="0" 
+                       class="fader h-20 accent-[#6366F1]" orient="vertical" oninput="updateMixer()">
+                <div class="text-xs mt-1 text-[#71717A]" id="ocean-val">0</div>
+              </div>
+              <div class="text-center">
+                <div class="text-xs mb-2 text-[#A1A1AA]">Forest</div>
+                <input type="range" id="mixer-forest" min="0" max="100" value="0" 
+                       class="fader h-20 accent-emerald-400" orient="vertical" oninput="updateMixer()">
+                <div class="text-xs mt-1 text-[#71717A]" id="forest-val">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-9 pt-7 border-t border-white/10 flex flex-col md:flex-row items-center gap-4">
+          <div class="flex items-center gap-x-3 flex-1">
+            <button id="play-btn"
+                    onclick="togglePlayback()"
+                    class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#050507] hover:bg-[#F5E8C7] active:scale-95">
+              <i id="play-icon" class="fa-solid fa-play ml-0.5 text-2xl"></i>
+            </button>
+            
+            <button onclick="stopAllAudio()"
+                    class="px-6 py-3 text-sm border border-white/20 hover:bg-white/5 rounded-2xl">
+              Stop
+            </button>
+          </div>
+
+          <div class="flex items-center gap-x-4 text-sm">
+            <div class="text-[#71717A]">Master</div>
+            <input type="range" id="master-volume" min="0" max="100" value="80" 
+                   class="w-28 accent-[#F5E8C7] custom-range" oninput="updateMasterVolume()">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="generic-modal" onclick="if (event.target.id === 'generic-modal') closeGenericModal()" 
+       class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[80] items-center justify-center p-6">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="max-w-md w-full glass rounded-3xl p-8 elegant-modal">
+      <div class="flex justify-between items-start mb-6">
+        <div id="modal-title" class="text-2xl font-semibold tracking-tight"></div>
+        <button onclick="closeGenericModal()" class="text-3xl text-white/40 hover:text-white leading-none">&times;</button>
+      </div>
+      <div id="modal-body" class="text-[#C9C9D1] leading-relaxed text-[15px]"></div>
+      <div class="mt-8">
+        <button onclick="closeGenericModal()" 
+                class="w-full py-3 text-sm border border-white/15 hover:bg-white/5 rounded-2xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === CONFIG & STATE ===
+    let audioCtx = null;
+    let masterGain = null;
+    let analyser = null;
+    let isPlaying = false;
+    let currentBase = 210;
+    let currentBeat = 6.0;
+
+    let oscL = null, oscR = null, panL = null, panR = null, binauralGain = null;
+    let ambient = { rain: null, ocean: null, forest: null };
+    let noiseBuffer = null;
+
+    let waveformRAF = null;
+    let labWaveformRAF = null;
+
+    const journeys = [
+      { id: 1, title: "Veil of Stillness", duration: "28 min", beat: 5.5, base: 198, tags: ["Theta"], desc: "The threshold where thought dissolves into presence." },
+      { id: 2, title: "Echoes of the Infinite", duration: "42 min", beat: 38, base: 242, tags: ["Gamma"], desc: "Luminous coherence and expanded perception." },
+      { id: 3, title: "Liminal Gateway", duration: "34 min", beat: 6.8, base: 205, tags: ["Theta"], desc: "The space between worlds. Gentle transition and integration." },
+      { id: 4, title: "Quantum Coherence", duration: "19 min", beat: 10.2, base: 228, tags: ["Alpha"], desc: "Crystalline focus and effortless attention." },
+      { id: 5, title: "Heartfield", duration: "36 min", beat: 4.8, base: 174, tags: ["Theta"], desc: "The resonant field of the heart." },
+      { id: 6, title: "The Silent Knowing", duration: "51 min", beat: 2.2, base: 162, tags: ["Delta"], desc: "Deep rest and the dissolution of boundaries." },
+      { id: 7, title: "Astral Drift", duration: "25 min", beat: 7.3, base: 189, tags: ["Theta"], desc: "Gentle expansion beyond ordinary form." },
+      { id: 8, title: "Source Code", duration: "44 min", beat: 42, base: 260, tags: ["Gamma"], desc: "The binding rhythm of awareness." }
+    ];
+
+    const labPresets = [
+      { name: "Deep Theta Descent", beat: 4.5, base: 198, label: "4.5 Hz" },
+      { name: "Gamma Insight", beat: 40, base: 242, label: "40 Hz" },
+      { name: "Pineal Coherence", beat: 6.66, base: 210, label: "6.66 Hz" },
+      { name: "Restorative Delta", beat: 1.5, base: 162, label: "1.5 Hz" },
+      { name: "Calm Alpha", beat: 9.5, base: 220, label: "9.5 Hz" },
+      { name: "Unity Field", beat: 8, base: 200, label: "8 Hz" }
+    ];
+
+    let labState = {
+      base: 210,
+      beat: 6.0,
+      duration: 30
+    };
+
+    // === INITIALIZATION ===
+    function initialize() {
+      initTailwind();
+      initHeroParticles();
+      renderJourneys();
+      initLabSection();
+      initNavScroll();
+      initKeyboardSupport();
+    }
+
+    function initTailwind() {}
+
+    // Hero Particles
+    let heroParticles = [];
+    let heroCanvas, heroCtx;
+
+    function initHeroParticles() {
+      heroCanvas = document.getElementById('hero-canvas');
+      heroCtx = heroCanvas.getContext('2d', { alpha: true });
+
+      function resize() {
+        heroCanvas.width = window.innerWidth;
+        heroCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const count = 68;
+      for (let i = 0; i < count; i++) {
+        heroParticles.push({
+          x: Math.random() * heroCanvas.width,
+          y: Math.random() * heroCanvas.height * 0.75,
+          size: Math.random() * 1.5 + 0.6,
+          speed: Math.random() * 0.26 + 0.1,
+          phase: Math.random() * Math.PI * 2,
+          amp: Math.random() * 16 + 7,
+          hue: Math.random() > 0.55 ? 192 : 260,
+          alpha: Math.random() * 0.3 + 0.1
+        });
+      }
+
+      function draw() {
+        heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+        const time = Date.now() * 0.00082;
+
+        for (let i = 0; i < heroParticles.length; i++) {
+          const p = heroParticles[i];
+          const px = p.x + Math.sin(time * p.speed + p.phase) * p.amp;
+          const py = p.y + Math.cos(time * 0.52 + p.phase) * (p.amp * 0.28);
+
+          heroCtx.save();
+          heroCtx.globalAlpha = p.alpha;
+          heroCtx.fillStyle = p.hue === 192 ? '#67E8F9' : '#A855F7';
+          heroCtx.beginPath();
+          heroCtx.arc(px, py, p.size, 0, Math.PI * 2);
+          heroCtx.fill();
+          heroCtx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Journeys
+    function renderJourneys() {
+      const grid = document.getElementById('journeys-grid');
+      grid.innerHTML = '';
+
+      journeys.forEach(j => {
+        const card = document.createElement('div');
+        card.className = `journey-card rounded-3xl overflow-hidden cursor-pointer group border border-white/5`;
+        
+        card.innerHTML = `
+          <div class="h-36 bg-gradient-to-br from-[#1A1A2E] via-[#111113] to-[#050507] relative flex items-center justify-center">
+            <div class="absolute inset-0 opacity-[0.12]">
+              <svg width="100%" height="100%" viewBox="0 0 320 120" preserveAspectRatio="none">
+                <path d="M0 60 Q40 22, 90 60 T175 60 T265 60 T320 60" stroke="#67E8F9" stroke-width="1.6" fill="none" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="relative z-10 text-center">
+              <div class="flex justify-center gap-1.5 mb-1">
+                ${j.tags.map(t => `<span class="text-[10px] px-3 py-px tracking-widest rounded bg-white/10 text-white/70">${t}</span>`).join('')}
+              </div>
+              <div class="text-xs text-white/60 tracking-widest">${j.beat} Hz • ${j.duration}</div>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="font-semibold text-xl tracking-[-0.3px]">${j.title}</div>
+            <div class="text-sm text-[#A1A1AA] mt-3 leading-snug">${j.desc}</div>
+            <div class="mt-5">
+              <button onclick="event.stopImmediatePropagation(); playJourney(${j.id})" 
+                      class="text-sm px-6 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center gap-x-2">
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Play Journey</span>
+              </button>
+            </div>
+          </div>
+        `;
+        card.onclick = () => playJourney(j.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function playJourney(id) {
+      const journey = journeys.find(j => j.id === id);
+      if (!journey) return;
+
+      openPlayer();
+
+      setTimeout(() => {
+        currentBase = journey.base;
+        currentBeat = journey.beat;
+
+        document.getElementById('player-base').value = currentBase;
+        document.getElementById('player-beat').value = currentBeat;
+        updatePlayerFrequencyUI();
+
+        document.getElementById('player-title').textContent = journey.title;
+        document.getElementById('player-subtitle').textContent = `${journey.beat} Hz • ${journey.duration}`;
+
+        initAudioIfNeeded().then(() => {
+          startPlayback();
+          document.getElementById('mixer-ocean').value = 18;
+          document.getElementById('ocean-val').textContent = '18';
+          updateMixer();
+        });
+      }, 90);
+    }
+
+    // === ADVANCED FREQUENCY LAB ===
+    function initLabSection() {
+      // Duration buttons
+      const durationContainer = document.getElementById('lab-duration-buttons');
+      const durations = [10, 15, 20, 30, 45, 60];
+      
+      durations.forEach(min => {
+        const btn = document.createElement('button');
+        btn.className = `px-4 py-1.5 text-sm rounded-2xl border border-white/10 hover:bg-white/5 ${min === 30 ? 'bg-white/5 border-white/20' : ''}`;
+        btn.textContent = `${min} min`;
+        btn.onclick = () => {
+          labState.duration = min;
+          // Deselect all
+          durationContainer.querySelectorAll('button').forEach(b => b.classList.remove('bg-white/5', 'border-white/20'));
+          btn.classList.add('bg-white/5', 'border-white/20');
+        };
+        durationContainer.appendChild(btn);
+      });
+
+      // Presets
+      const presetContainer = document.getElementById('lab-presets');
+      labPresets.forEach(preset => {
+        const btn = document.createElement('button');
+        btn.className = `preset-btn px-5 py-2 text-sm rounded-2xl border border-white/10 hover:bg-white/5 text-left flex-1 min-w-[140px]`;
+        btn.innerHTML = `
+          <div class="font-medium">${preset.name}</div>
+          <div class="text-xs text-[#71717A]">${preset.label}</div>
+        `;
+        btn.onclick = () => {
+          labState.base = preset.base;
+          labState.beat = preset.beat;
+          
+          // Update sliders
+          document.getElementById('lab-base').value = labState.base;
+          document.getElementById('lab-beat').value = labState.beat;
+          updateLabControls();
+          
+          // Visual feedback
+          presetContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          setTimeout(() => btn.classList.remove('active'), 1200);
+        };
+        presetContainer.appendChild(btn);
+      });
+
+      // Initial values
+      document.getElementById('lab-base').value = labState.base;
+      document.getElementById('lab-beat').value = labState.beat;
+      updateLabControls();
+
+      // Start decorative lab waveform
+      startLabWaveform();
+    }
+
+    function updateLabControls() {
+      labState.base = parseFloat(document.getElementById('lab-base').value);
+      labState.beat = parseFloat(document.getElementById('lab-beat').value);
+
+      document.getElementById('lab-base-val').textContent = labState.base.toFixed(1);
+      document.getElementById('lab-beat-val').textContent = labState.beat.toFixed(1);
+
+      const left = labState.base;
+      const right = labState.base + labState.beat;
+
+      document.getElementById('lab-left-val').textContent = left.toFixed(1);
+      document.getElementById('lab-right-val').textContent = right.toFixed(1);
+    }
+
+    function launchLabSession() {
+      currentBase = labState.base;
+      currentBeat = labState.beat;
+
+      openPlayer();
+
+      setTimeout(() => {
+        document.getElementById('player-base').value = currentBase;
+        document.getElementById('player-beat').value = currentBeat;
+        updatePlayerFrequencyUI();
+
+        document.getElementById('player-title').textContent = "Custom Session";
+        document.getElementById('player-subtitle').textContent = `${currentBeat.toFixed(1)} Hz beat • ${labState.duration} min`;
+
+        initAudioIfNeeded().then(() => {
+          startPlayback();
+          // Gentle default ambient
+          document.getElementById('mixer-ocean').value = 14;
+          document.getElementById('ocean-val').textContent = '14';
+          updateMixer();
+        });
+      }, 80);
+    }
+
+    // Lab decorative waveform
+    function startLabWaveform() {
+      const canvas = document.getElementById('lab-waveform');
+      const ctx = canvas.getContext('2d');
+
+      function draw() {
+        ctx.fillStyle = '#0A0A0C';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const base = labState.base || 210;
+        const beat = labState.beat || 6;
+        const time = Date.now() * 0.0015;
+
+        ctx.strokeStyle = '#67E8F9';
+        ctx.lineWidth = 1.6;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(103,232,249,0.3)';
+
+        ctx.beginPath();
+        for (let x = 0; x < canvas.width; x += 1.5) {
+          const t = (x / 28) + time;
+          const y = canvas.height / 2 + 
+                    Math.sin(t * 0.8) * 18 + 
+                    Math.sin(t * (beat * 0.08)) * 11;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#A855F7';
+        ctx.lineWidth = 0.9;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = 'rgba(168,85,247,0.2)';
+        ctx.beginPath();
+        for (let x = 0; x < canvas.width; x += 2) {
+          const t = (x / 26) + time * 0.9;
+          const y = canvas.height / 2 + 
+                    Math.sin(t * 0.75) * 12 + 
+                    Math.sin(t * (beat * 0.075)) * 7;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        labWaveformRAF = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // === PLAYER MODAL & AUDIO ===
+    function openPlayer() {
+      const modal = document.getElementById('player-modal');
+      modal.style.display = 'flex';
+
+      document.getElementById('player-title').textContent = 'Resonance Field';
+      document.getElementById('player-subtitle').textContent = 'Custom • Live binaural audio';
+
+      document.getElementById('player-base').value = currentBase;
+      document.getElementById('player-beat').value = currentBeat;
+      updatePlayerFrequencyUI();
+
+      initAudioIfNeeded();
+    }
+
+    function closePlayer() {
+      const modal = document.getElementById('player-modal');
+      modal.style.display = 'none';
+      stopAllAudio();
+    }
+
+    function updatePlayerFrequencyUI() {
+      const base = parseFloat(document.getElementById('player-base').value);
+      const beat = parseFloat(document.getElementById('player-beat').value);
+
+      document.getElementById('player-base-val').textContent = base.toFixed(1);
+      document.getElementById('player-beat-val').textContent = beat.toFixed(1);
+    }
+
+    function updatePlayerFrequencies() {
+      currentBase = parseFloat(document.getElementById('player-base').value);
+      currentBeat = parseFloat(document.getElementById('player-beat').value);
+
+      updatePlayerFrequencyUI();
+
+      if (oscL && oscR && audioCtx && isPlaying) {
+        const now = audioCtx.currentTime;
+        oscL.frequency.linearRampToValueAtTime(currentBase, now + 0.05);
+        oscR.frequency.linearRampToValueAtTime(currentBase + currentBeat, now + 0.05);
+      }
+    }
+
+    async function initAudioIfNeeded() {
+      if (audioCtx && audioCtx.state !== 'closed') {
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        return;
+      }
+
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.8;
+
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.78;
+
+      const compressor = audioCtx.createDynamicsCompressor();
+      masterGain.connect(analyser);
+      analyser.connect(compressor);
+      compressor.connect(audioCtx.destination);
+
+      if (!noiseBuffer) {
+        const size = audioCtx.sampleRate * 4;
+        noiseBuffer = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+      }
+    }
+
+    function updateMixer() {
+      const rainVal = parseInt(document.getElementById('mixer-rain').value) / 100;
+      const oceanVal = parseInt(document.getElementById('mixer-ocean').value) / 100;
+      const forestVal = parseInt(document.getElementById('mixer-forest').value) / 100;
+
+      document.getElementById('rain-val').textContent = Math.round(rainVal * 100);
+      document.getElementById('ocean-val').textContent = Math.round(oceanVal * 100);
+      document.getElementById('forest-val').textContent = Math.round(forestVal * 100);
+
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + 0.03;
+
+      if (ambient.rain?.gain) ambient.rain.gain.gain.linearRampToValueAtTime(rainVal * 0.9, now);
+      if (ambient.ocean?.gain) ambient.ocean.gain.gain.linearRampToValueAtTime(oceanVal * 1.1, now);
+      if (ambient.forest?.gain) ambient.forest.gain.gain.linearRampToValueAtTime(forestVal * 0.85, now);
+    }
+
+    function updateMasterVolume() {
+      const val = parseInt(document.getElementById('master-volume').value) / 100;
+      if (masterGain && audioCtx) {
+        masterGain.gain.linearRampToValueAtTime(val, audioCtx.currentTime + 0.04);
+      }
+    }
+
+    function startPlayback() {
+      if (!audioCtx) return;
+
+      if (!oscL) {
+        binauralGain = audioCtx.createGain();
+        binauralGain.gain.value = 0.001;
+
+        panL = audioCtx.createStereoPanner(); panL.pan.value = -1;
+        panR = audioCtx.createStereoPanner(); panR.pan.value = 1;
+
+        oscL = audioCtx.createOscillator(); oscL.type = 'sine';
+        oscR = audioCtx.createOscillator(); oscR.type = 'sine';
+
+        oscL.frequency.value = currentBase;
+        oscR.frequency.value = currentBase + currentBeat;
+
+        oscL.connect(panL); panL.connect(binauralGain);
+        oscR.connect(panR); panR.connect(binauralGain);
+        binauralGain.connect(masterGain);
+
+        oscL.start(); oscR.start();
+      }
+
+      const now = audioCtx.currentTime;
+      binauralGain.gain.cancelScheduledValues(now);
+      binauralGain.gain.setValueAtTime(binauralGain.gain.value, now);
+      binauralGain.gain.linearRampToValueAtTime(0.78, now + 0.9);
+
+      isPlaying = true;
+      document.getElementById('play-icon').classList = 'fa-solid fa-pause text-2xl';
+
+      if (!ambient.rain) createAmbientNodes();
+
+      startWaveformVisualizer();
+    }
+
+    function createAmbientNodes() {
+      const rainSrc = audioCtx.createBufferSource();
+      rainSrc.buffer = noiseBuffer; rainSrc.loop = true;
+      const rainF = audioCtx.createBiquadFilter(); rainF.type = 'bandpass'; rainF.frequency.value = 1280; rainF.Q.value = 1.1;
+      const rainG = audioCtx.createGain(); rainG.gain.value = 0.001;
+      rainSrc.connect(rainF); rainF.connect(rainG); rainG.connect(masterGain);
+      rainSrc.start();
+      ambient.rain = { source: rainSrc, gain: rainG };
+
+      const oceanSrc = audioCtx.createBufferSource();
+      oceanSrc.buffer = noiseBuffer; oceanSrc.loop = true;
+      const oceanF = audioCtx.createBiquadFilter(); oceanF.type = 'lowpass'; oceanF.frequency.value = 280;
+      const oceanG = audioCtx.createGain(); oceanG.gain.value = 0.001;
+      oceanSrc.connect(oceanF); oceanF.connect(oceanG); oceanG.connect(masterGain);
+      oceanSrc.start();
+      ambient.ocean = { source: oceanSrc, gain: oceanG };
+
+      const forestSrc = audioCtx.createBufferSource();
+      forestSrc.buffer = noiseBuffer; forestSrc.loop = true;
+      const forestF = audioCtx.createBiquadFilter(); forestF.type = 'highpass'; forestF.frequency.value = 1350;
+      const forestG = audioCtx.createGain(); forestG.gain.value = 0.001;
+      forestSrc.connect(forestF); forestF.connect(forestG); forestG.connect(masterGain);
+      forestSrc.start();
+      ambient.forest = { source: forestSrc, gain: forestG };
+    }
+
+    // PERFECT AUDIO CLEANUP
+    function stopAllAudio() {
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const rampTime = 0.105;
+
+      if (binauralGain) {
+        binauralGain.gain.cancelScheduledValues(now);
+        binauralGain.gain.linearRampToValueAtTime(0.001, now + rampTime);
+      }
+      if (masterGain) {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.001, now + rampTime);
+      }
+      if (ambient.rain?.gain) ambient.rain.gain.gain.linearRampToValueAtTime(0.001, now + rampTime);
+      if (ambient.ocean?.gain) ambient.ocean.gain.gain.linearRampToValueAtTime(0.001, now + rampTime);
+      if (ambient.forest?.gain) ambient.forest.gain.gain.linearRampToValueAtTime(0.001, now + rampTime);
+
+      setTimeout(() => {
+        try {
+          if (oscL) { oscL.stop(); oscL.disconnect(); }
+          if (oscR) { oscR.stop(); oscR.disconnect(); }
+          if (panL) panL.disconnect();
+          if (panR) panR.disconnect();
+          if (binauralGain) binauralGain.disconnect();
+
+          ['rain', 'ocean', 'forest'].forEach(key => {
+            if (ambient[key]) {
+              if (ambient[key].source) ambient[key].source.stop();
+              if (ambient[key].source) ambient[key].source.disconnect();
+              if (ambient[key].gain) ambient[key].gain.disconnect();
+            }
+          });
+
+          oscL = oscR = panL = panR = binauralGain = null;
+          ambient.rain = ambient.ocean = ambient.forest = null;
+
+          isPlaying = false;
+          const icon = document.getElementById('play-icon');
+          if (icon) icon.classList = 'fa-solid fa-play ml-0.5 text-2xl';
+
+          stopWaveformVisualizer();
+
+          if (masterGain) masterGain.gain.value = parseInt(document.getElementById('master-volume').value) / 100 || 0.8;
+        } catch (e) {}
+      }, 125);
+    }
+
+    function togglePlayback() {
+      if (!audioCtx) {
+        initAudioIfNeeded().then(() => startPlayback());
+        return;
+      }
+      if (isPlaying) {
+        stopAllAudio();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function startWaveformVisualizer() {
+      const canvas = document.getElementById('player-waveform');
+      const ctx = canvas.getContext('2d');
+
+      function draw() {
+        if (!isPlaying || !analyser) {
+          waveformRAF = null;
+          return;
+        }
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteTimeDomainData(data);
+
+        ctx.fillStyle = '#0A0A0C';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#67E8F9';
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = 'rgba(103,232,249,0.4)';
+
+        ctx.beginPath();
+        const slice = canvas.width / data.length;
+        let x = 0;
+        for (let i = 0; i < data.length; i++) {
+          const y = (data[i] / 128) * (canvas.height / 2);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += slice;
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#A855F7';
+        ctx.shadowBlur = 24;
+        ctx.shadowColor = 'rgba(168,85,247,0.25)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        x = 0;
+        for (let i = 0; i < data.length; i += 2) {
+          const y = (data[i] / 128) * (canvas.height / 2) + 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += slice * 2;
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        waveformRAF = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopWaveformVisualizer() {
+      if (waveformRAF) cancelAnimationFrame(waveformRAF);
+      waveformRAF = null;
+    }
+
+    // === UTILITIES ===
+    function initNavScroll() {
+      const nav = document.getElementById('nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('nav-scrolled', window.scrollY > 30);
+      });
+    }
+
+    function initKeyboardSupport() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const player = document.getElementById('player-modal');
+          const generic = document.getElementById('generic-modal');
+          if (player.style.display === 'flex') closePlayer();
+          else if (generic.style.display === 'flex') closeGenericModal();
+        }
+        if ((e.key === ' ' || e.key === 'Spacebar') && document.getElementById('player-modal').style.display === 'flex') {
+          e.preventDefault();
+          togglePlayback();
+        }
+      });
+    }
+
+    function openModal(type) {
+      const modal = document.getElementById('generic-modal');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+
+      const content = {
+        privacy: { title: "Privacy", body: "We collect only the minimum data required to operate the site. No tracking pixels. No third-party analytics. Your use of the player is completely private." },
+        terms: { title: "Terms", body: "AETHER is provided as a free public resource. Use responsibly. These tools are not medical devices and should not replace professional care when needed." },
+        accessibility: { title: "Accessibility", body: "We are committed to making AETHER usable by as many people as possible. The player supports keyboard navigation and screen readers." },
+        legal: { title: "Legal", body: "AETHER is an independent project. All content and audio generation methods are provided for personal and educational use." }
+      };
+
+      const data = content[type] || { title: "AETHER", body: "Thank you for exploring." };
+      titleEl.textContent = data.title;
+      bodyEl.textContent = data.body;
+      modal.style.display = 'flex';
+    }
+
+    function closeGenericModal() {
+      document.getElementById('generic-modal').style.display = 'none';
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.createElement('div');
+      menu.className = 'fixed inset-0 bg-black/95 z-[60] pt-20 px-8 md:hidden';
+      menu.innerHTML = `
+        <div class="flex flex-col gap-y-5 text-lg">
+          <a href="#states" class="py-2 text-[#C9C9D1]">States</a>
+          <a href="#journeys" class="py-2 text-[#C9C9D1]">Journeys</a>
+          <a href="#expert" class="py-2 text-[#C9C9D1]">Lab</a>
+          <a href="#research" class="py-2 text-[#C9C9D1]">Research</a>
+          <div class="h-px bg-white/10 my-2"></div>
+          <button onclick="openPlayer(); this.closest('.fixed').remove()" class="text-left py-2 text-white">Enter the Soundfield</button>
+        </div>
+      `;
+      document.body.appendChild(menu);
+      menu.onclick = () => menu.remove();
+    }
+
+    // Boot
+    window.onload = function() {
+      initialize();
+    };
+  </script>
+</body>
+</html>
